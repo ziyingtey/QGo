@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "174090670122",
+    "project_id": "qgo-uat-11cfc",
+    "storage_bucket": "qgo-uat-11cfc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:174090670122:android:2e2a489ca8fd6ea590b353",
+        "android_client_info": {
+          "package_name": "com.qgo.customer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDUxMzO5hHiulvozwhOKGTZ1tlamPVrkf0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

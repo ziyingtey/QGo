@@ -1,0 +1,21 @@
+{$QGO_HOST} {
+	encode gzip
+
+	# API, SignalR (websockets are proxied automatically) and API-served pages
+	@api path /api/* /hubs/* /reset-password.html
+	handle @api {
+		reverse_proxy api:8080
+	}
+
+	# Staff / manager / walk-in web (SPA)
+	handle {
+		root * /srv/staff
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}

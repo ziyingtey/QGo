@@ -1,0 +1,33 @@
+-- Default daily counter schedule (manager): who sits at which counter + which lanes, re-applied when the branch opens.
+-- The API also runs these statements at startup (CounterDefaultsSchemaEnsure), so running this by hand is optional.
+IF OBJECT_ID(N'dbo.COUNTER_DEFAULTS', N'U') IS NULL
+    CREATE TABLE dbo.COUNTER_DEFAULTS (
+        CounterId UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
+        StaffId UNIQUEIDENTIFIER NULL,
+        DedicatedServiceTypeId UNIQUEIDENTIFIER NULL,
+        CONSTRAINT FK_COUNTER_DEFAULTS_COUNTERS FOREIGN KEY (CounterId)
+            REFERENCES dbo.COUNTERS (Id) ON DELETE CASCADE,
+        CONSTRAINT FK_COUNTER_DEFAULTS_STAFF FOREIGN KEY (StaffId)
+            REFERENCES dbo.STAFF (Id)
+    );
+GO
+IF OBJECT_ID(N'dbo.COUNTER_DEFAULT_SERVICES', N'U') IS NULL
+    CREATE TABLE dbo.COUNTER_DEFAULT_SERVICES (
+        CounterId UNIQUEIDENTIFIER NOT NULL,
+        ServiceTypeId UNIQUEIDENTIFIER NOT NULL,
+        CONSTRAINT PK_COUNTER_DEFAULT_SERVICES PRIMARY KEY (CounterId, ServiceTypeId),
+        CONSTRAINT FK_COUNTER_DEFAULT_SERVICES_DEFAULTS FOREIGN KEY (CounterId)
+            REFERENCES dbo.COUNTER_DEFAULTS (CounterId) ON DELETE CASCADE,
+        CONSTRAINT FK_COUNTER_DEFAULT_SERVICES_SERVICES FOREIGN KEY (ServiceTypeId)
+            REFERENCES dbo.SERVICES (Id)
+    );
+GO
+IF OBJECT_ID(N'dbo.BRANCH_COUNTER_DEFAULT_STATE', N'U') IS NULL
+    CREATE TABLE dbo.BRANCH_COUNTER_DEFAULT_STATE (
+        BranchId UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
+        AutoApplyEnabled BIT NOT NULL CONSTRAINT DF_BCDS_AutoApply DEFAULT (1),
+        LastAppliedDate DATE NULL,
+        CONSTRAINT FK_BCDS_BRANCHES FOREIGN KEY (BranchId)
+            REFERENCES dbo.BRANCHES (Id) ON DELETE CASCADE
+    );
+GO
